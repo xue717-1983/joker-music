@@ -24,6 +24,175 @@ Joker Music 是一个前后端分离的 Web 音乐平台。管理员可以维护
 | 数据看板 | 展示用户、歌手、歌曲及歌单总数，统计歌曲类型和歌手分布，并按时间区间展示注册与反馈趋势。 |
 | 界面适配 | 用户端支持亮暗主题及移动端布局，管理端使用统一的后台布局和品牌主题。 |
 
+## 功能截图
+
+以下图片来自项目的本地运行实例，使用演示账号展示交互，真实账号、联系方式、头像和私人评论／反馈已脱敏。图片按页面与操作分组，可展开查看，点击图片可打开原图。
+
+### 用户端
+
+| 首页 · 日间模式 | 首页 · 深色模式 |
+| --- | --- |
+| ![首页 · 日间模式](docs/screenshots/client/01-home-light.png) | ![首页 · 深色模式](docs/screenshots/client/02-home-dark.png) |
+
+<details>
+<summary>内容发现：曲库、歌手和歌单（5 张）</summary>
+
+| 曲库与歌曲下载入口 | 歌手分类与搜索 |
+| --- | --- |
+| ![曲库与歌曲下载入口](docs/screenshots/client/03-library.png) | ![歌手分类与搜索](docs/screenshots/client/04-artists.png) |
+
+| 歌手详情与作品 | 歌单分类与筛选 |
+| --- | --- |
+| ![歌手详情与作品](docs/screenshots/client/05-artist-detail.png) | ![歌单分类与筛选](docs/screenshots/client/06-playlists.png) |
+
+| 歌单详情、收藏与播放 |   |
+| --- | --- |
+| ![歌单详情、收藏与播放](docs/screenshots/client/07-playlist-detail.png) |   |
+
+</details>
+
+<details>
+<summary>统一搜索：歌曲、歌手与歌单（3 张）</summary>
+
+| 歌曲搜索 | 歌手搜索 |
+| --- | --- |
+| ![歌曲搜索](docs/screenshots/client/08-search-songs.png) | ![歌手搜索](docs/screenshots/client/09-search-artists.png) |
+
+| 歌单搜索 |   |
+| --- | --- |
+| ![歌单搜索](docs/screenshots/client/10-search-playlists.png) |   |
+
+</details>
+
+<details>
+<summary>账号、收藏与反馈（10 张）</summary>
+
+| 邮箱登录 | 邮箱验证码注册 |
+| --- | --- |
+| ![邮箱登录](docs/screenshots/client/11-login.png) | ![邮箱验证码注册](docs/screenshots/client/12-register.png) |
+
+| 邮箱重置密码 | 喜欢的歌曲 |
+| --- | --- |
+| ![邮箱重置密码](docs/screenshots/client/13-reset-password.png) | ![喜欢的歌曲](docs/screenshots/client/14-favorite-songs.png) |
+
+| 收藏的歌单 | 个人资料维护 |
+| --- | --- |
+| ![收藏的歌单](docs/screenshots/client/15-favorite-playlists.png) | ![个人资料维护](docs/screenshots/client/16-profile.png) |
+
+| 提交意见反馈 | 反馈进度与管理员回复 |
+| --- | --- |
+| ![提交意见反馈](docs/screenshots/client/17-feedback-submit.png) | ![反馈进度与管理员回复](docs/screenshots/client/18-feedback-history.png) |
+
+| 头像选择与裁剪 | 歌单评论与点赞 |
+| --- | --- |
+| ![头像选择与裁剪](docs/screenshots/client/24-avatar-crop.png) | ![歌单评论与点赞](docs/screenshots/client/25-playlist-comments.png) |
+
+</details>
+
+<details>
+<summary>播放器、歌词与界面适配（6 张）</summary>
+
+| 歌曲信息、评论与下载入口 | 同步歌词与悬停跳转播放 |
+| --- | --- |
+| ![歌曲信息、评论与下载入口](docs/screenshots/client/19-player-comments-download.png) | ![同步歌词与悬停跳转播放](docs/screenshots/client/20-synced-lyrics-seek.png) |
+
+| 深色播放器 | 播放队列追加、排序与移除 |
+| --- | --- |
+| ![深色播放器](docs/screenshots/client/21-player-dark.png) | ![播放队列追加、排序与移除](docs/screenshots/client/22-playback-queue.png) |
+
+| 移动端曲库 | 启动加载界面 |
+| --- | --- |
+| ![移动端曲库](docs/screenshots/client/23-mobile-library.png) | ![启动加载界面](docs/screenshots/client/26-startup-screen.png) |
+
+</details>
+
+### 管理端
+
+运营看板展示内容总数、用户注册与反馈趋势，以及歌曲类型和歌手分布。
+
+![运营统计与趋势看板](docs/screenshots/admin/02-dashboard.png)
+
+<details>
+<summary>登录与用户维护（4 张）</summary>
+
+| 管理端登录 | 用户列表与筛选 |
+| --- | --- |
+| ![管理端登录](docs/screenshots/admin/01-login.png) | ![用户列表与筛选](docs/screenshots/admin/03-users.png) |
+
+| 新增用户与头像选择 | 用户资料与头像编辑 |
+| --- | --- |
+| ![新增用户与头像选择](docs/screenshots/admin/04-user-create.png) | ![用户资料与头像编辑](docs/screenshots/admin/05-user-edit.png) |
+
+</details>
+
+<details>
+<summary>歌手、歌曲与媒体管理（9 张）</summary>
+
+| 歌手管理 | 新增歌手 |
+| --- | --- |
+| ![歌手管理](docs/screenshots/admin/07-artists.png) | ![新增歌手](docs/screenshots/admin/08-artist-create.png) |
+
+| 编辑歌手 | 歌手头像裁剪 |
+| --- | --- |
+| ![编辑歌手](docs/screenshots/admin/09-artist-edit.png) | ![歌手头像裁剪](docs/screenshots/admin/10-artist-avatar.png) |
+
+| 歌曲管理与歌手筛选 | 新增歌曲、封面与音源入口 |
+| --- | --- |
+| ![歌曲管理与歌手筛选](docs/screenshots/admin/11-songs.png) | ![新增歌曲、封面与音源入口](docs/screenshots/admin/12-song-create.png) |
+
+| 编辑歌曲、封面与音源替换入口 | 音源选择、试听与上传 |
+| --- | --- |
+| ![编辑歌曲、封面与音源替换入口](docs/screenshots/admin/13-song-edit.png) | ![音源选择、试听与上传](docs/screenshots/admin/14-song-audio-upload.png) |
+
+| 已有音源预览 |   |
+| --- | --- |
+| ![已有音源预览](docs/screenshots/admin/15-song-preview.png) |   |
+
+</details>
+
+<details>
+<summary>歌单与反馈处理（6 张）</summary>
+
+| 歌单管理 | 新增歌单与封面选择 |
+| --- | --- |
+| ![歌单管理](docs/screenshots/admin/16-playlists.png) | ![新增歌单与封面选择](docs/screenshots/admin/17-playlist-create.png) |
+
+| 编辑歌单与封面替换 | 歌单封面裁剪 |
+| --- | --- |
+| ![编辑歌单与封面替换](docs/screenshots/admin/18-playlist-edit.png) | ![歌单封面裁剪](docs/screenshots/admin/19-playlist-cover.png) |
+
+| 反馈列表与处理状态 | 反馈处理与回复 |
+| --- | --- |
+| ![反馈列表与处理状态](docs/screenshots/admin/20-feedbacks.png) | ![反馈处理与回复](docs/screenshots/admin/21-feedback-reply.png) |
+
+</details>
+
+<details>
+<summary>轮播图管理（3 张）</summary>
+
+| 轮播图列表与启停入口 | 新增轮播图、选择本地图片与裁剪 |
+| --- | --- |
+| ![轮播图列表与启停入口](docs/screenshots/admin/22-banners.png) | ![新增轮播图、选择本地图片与裁剪](docs/screenshots/admin/23-banner-create-crop.png) |
+
+| 编辑轮播图与替换图片 |   |
+| --- | --- |
+| ![编辑轮播图与替换图片](docs/screenshots/admin/24-banner-edit-crop.png) |   |
+
+</details>
+
+<details>
+<summary>系统配置与异常页面（4 张）</summary>
+
+| 系统主题与布局配置 | 403 无权限页面 |
+| --- | --- |
+| ![系统主题与布局配置](docs/screenshots/admin/28-system-settings.png) | ![403 无权限页面](docs/screenshots/admin/25-error-403.png) |
+
+| 404 页面不存在 | 500 服务异常页面 |
+| --- | --- |
+| ![404 页面不存在](docs/screenshots/admin/26-error-404.png) | ![500 服务异常页面](docs/screenshots/admin/27-error-500.png) |
+
+</details>
+
 ## 技术栈与模块
 
 | 模块 | 主要技术 | 本地地址 |
@@ -47,11 +216,17 @@ Joker Music 是一个前后端分离的 Web 音乐平台。管理员可以维护
 - 在**账号与角色校验**流程中，后端拦截器检查 JWT 和 Redis 中的 Token 状态，并根据角色限制访问路径。退出登录时移除对应的 Redis Token。[登录拦截器](joker-music-server/src/main/java/cn/edu/seig/jokermusic/interceptor/LoginInterceptor.java)
 - **首页推荐**从用户收藏的歌曲或歌单提取曲风，优先返回风格匹配的内容，排除已收藏项和重复项。匹配结果不足时随机补齐，游客和无相关收藏的用户使用随机推荐。[歌曲推荐](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/SongServiceImpl.java) · [歌单推荐](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/PlaylistServiceImpl.java)
 
+## 歌曲数据包下载
+
+**[夸克网盘：joker-music-data.zip](https://pan.quark.cn/s/befb2d3b3ba3)**
+
+数据包包含歌曲音源、歌曲封面、歌手图片、歌单封面和轮播图等媒体资源；数据库结构及初始化数据使用仓库内的 [joker_music.sql](joker-music-server/sql/joker_music.sql)。恢复时保留压缩包内的目录层级和文件名，具体步骤见下文“本地运行”。媒体资源不随 Git 仓库分发。
+
 ## 本地运行
 
 1. 准备 JDK 17、Node.js 20.9+（20.x）或 22.x、pnpm 9、MySQL 8、Redis 和 MinIO。
 2. 创建空数据库 `vibe_music`，导入初始化脚本。脚本含 `DROP TABLE IF EXISTS`，已有环境先备份并按需执行对应迁移脚本。[初始化 SQL](joker-music-server/sql/joker_music.sql) · [迁移脚本](joker-music-server/sql/)
-3. 在 MinIO 创建 Bucket，并通过本地未跟踪的环境变量配置 `MINIO_BUCKET`。媒体对象不提交到 GitHub，部署时应单独从备份恢复。
+3. 下载 [歌曲及图片数据包 joker-music-data.zip（夸克网盘）](https://pan.quark.cn/s/befb2d3b3ba3)。在 MinIO 创建 Bucket，并通过本地未跟踪的环境变量配置 `MINIO_BUCKET`。解压后将 `songs/`、`songCovers/`、`artists/`、`playlists/`、`banners/`、`users/` 上传至 Bucket 根目录，保留目录和文件名。媒体文件不提交到 GitHub；数据库结构请使用上一步的 SQL 脚本恢复。
 4. 将 [后端环境变量模板](joker-music-server/.env.example) 复制为本地未跟踪的 `joker-music-server/.env`，填写 MySQL、Redis、MinIO、JWT 和 SMTP 配置；前后端 API 地址分别参考 [用户端模板](joker-music-client/.env.example) 和 [管理端模板](joker-music-admin/.env.example)。初始化首个管理员时临时开启 `ADMIN_REGISTRATION_ENABLED`，完成后关闭。真实凭据、运行日志和媒体数据均不应提交到 GitHub。
 
 从项目根目录打开三个 PowerShell 终端，先启动后端，再启动两个前端。
@@ -76,7 +251,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-两个前端默认连接本机 `8080` 端口。后端地址变化时，更新用户端开发环境变量和管理端 HTTP 配置。[用户端配置](joker-music-client/.env.development) · [管理端配置](joker-music-admin/src/utils/http/index.ts)
+两个前端默认连接本机 `8080` 端口。后端地址变化时，在两端本地环境变量中设置 `VITE_APP_BASE_API`。[用户端模板](joker-music-client/.env.example) · [管理端模板](joker-music-admin/.env.example)
 
 ### 构建与演示
 
