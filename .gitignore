@@ -1,0 +1,36 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime logs and local build output
+*.log
+logs/
+**/logs/
+target/
+**/target/
+dist/
+**/dist/
+node_modules/
+**/node_modules/
+
+# Local media/object-storage exports
+joker-music-data/
+joker-music-data.zip
+
+# Local database snapshots and generated backup copies
+joker-music-server/sql/*_before_*.sql
+
+# IDE and OS files
+.idea/
+**/.idea/
+.vscode/
+**/.vscode/
+.DS_Store
+Thumbs.db
+
+# Original admin screenshots contain personal account information
+/joker-music-admin/img/

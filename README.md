@@ -1,0 +1,91 @@
+# Joker Music 音乐平台
+
+**个人全栈项目 · 音乐用户端、内容管理端与后端服务**
+
+Joker Music 是一个前后端分离的 Web 音乐平台。管理员可以维护曲库、上传音源和封面，用户可以搜索、播放和下载歌曲，收藏内容或参与评论。平台还支持用户提交反馈、管理员处理及回复，以及运营数据统计。
+
+我在开源音乐项目与管理后台模板的基础上，独立负责 Joker Music 版本的功能扩展、前端改版、后端接口迭代和本地部署联调。我的主要工作集中在搜索与播放体验、媒体上传与替换、反馈处理与趋势看板，以及数据库和媒体数据的迁移配置。
+
+**个人全栈项目 · 主要工作**
+
+- 在开源音乐项目基础上独立负责 Joker Music 版本的全栈迭代与三端联调，使用 Vue 3、TypeScript 和 Spring Boot 完善歌曲、歌手和歌单的统一搜索、播放队列与同步歌词，处理队列项缺少音源地址及外部歌词服务临时失败的场景。
+- 打通管理端表单、Spring 文件接口、MinIO 和 MySQL 的媒体管理流程，支持音源试听、时长读取、替换和旧对象清理，通过限时预签名 URL 实现登录后直接下载音频。
+- 完善用户反馈、管理员回复和状态流转，按日或月聚合注册与反馈数据并接入 ECharts 看板。整理 SQL 初始化、迁移脚本和媒体恢复步骤，支持本地复现完整业务流程。
+
+## 功能范围
+
+| 模块 | 已实现功能 |
+| --- | --- |
+| 内容发现 | 首页轮播、歌曲和歌单推荐，曲库、歌手与歌单浏览，按歌曲、歌手和歌单分类搜索。 |
+| 音乐播放 | 播放与暂停、切歌、进度跳转、音量调节、播放模式切换，支持队列追加、排序、移除及同步歌词。 |
+| 账号与互动 | 邮箱验证码注册与找回密码、登录与退出、个人资料及头像维护、歌曲与歌单收藏、评论与点赞、登录后下载歌曲。 |
+| 反馈处理 | 用户提交反馈并查看进度和回复，管理员按状态筛选、处理及回复。 |
+| 内容运营 | 分页筛选和维护用户、歌手、歌曲、歌单及轮播图，支持用户启停、密码重置、歌单曲目关联、轮播图裁剪及启停，以及音源、封面与头像上传。 |
+| 数据看板 | 展示用户、歌手、歌曲及歌单总数，统计歌曲类型和歌手分布，并按时间区间展示注册与反馈趋势。 |
+| 界面适配 | 用户端支持亮暗主题及移动端布局，管理端使用统一的后台布局和品牌主题。 |
+
+## 技术栈与模块
+
+| 模块 | 主要技术 | 本地地址 |
+| --- | --- | --- |
+| [用户端](joker-music-client/) | Vue 3、TypeScript、Pinia、Vite、HTMLAudioElement | `http://localhost:8090` |
+| [管理端](joker-music-admin/) | Vue 3、TypeScript、Element Plus、ECharts、Vite | `http://localhost:8089` |
+| [后端](joker-music-server/) | Java 17、Spring Boot 3、MyBatis-Plus、MySQL、Redis、MinIO | `http://localhost:8080` |
+
+两个前端通过 Axios 调用 REST API。后端按 Controller、Service 和 Mapper 分层。MySQL 保存业务记录、内容关联及媒体 URL，Redis 保存登录 Token、邮箱验证码及部分查询缓存，MinIO 存储音频、封面、头像和轮播图。
+
+## 关键实现
+
+- **搜索与播放队列**，将歌曲、歌手和歌单整合到统一入口，用 `Promise.allSettled` 并发请求三类结果，单类请求失败时仍可展示其他结果。播放队列使用 Pinia 管理，追加歌曲时保留当前曲目，缺少音源地址时按歌曲 ID 查询详情并补齐。[搜索页面](joker-music-client/src/pages/search/index.vue) · [播放器](joker-music-client/src/hooks/useAudioPlayer.ts)
+- **同步歌词**的查询与播放联动。服务端优先读取已有歌词，缺失时按歌名、歌手和时长匹配 LRCLIB，遇到临时失败时重试一次。前端随播放进度高亮并滚动当前歌词。[歌词服务](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/LyricsService.java)
+- **媒体上传、替换与下载**流程，涵盖管理端表单、Spring 文件接口、MinIO 对象上传和 MySQL 引用更新。歌曲表单支持试听和读取时长，替换音源时保存新地址及歌曲时长，并清理旧对象。下载接口校验登录状态后返回限时预签名 URL，浏览器直接从 MinIO 下载音频。[歌曲服务](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/SongServiceImpl.java) · [对象存储服务](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/MinioServiceImpl.java)
+- 在**反馈处理与趋势统计**方面，我将用户反馈、管理员处理及回复接入前后台，支持待处理、处理中和已处理三个状态。看板根据实际注册时间与反馈提交时间按日或月聚合，无记录的区间补零，前端提供近 30 天、近 90 天及近 12 个月切换。[反馈服务](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/FeedbackServiceImpl.java) · [趋势统计服务](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/DashboardStatisticsService.java)
+- 为完成**环境与数据联调**，我整理了三端启动配置、SQL 初始化与迁移脚本，以及 MySQL 和 MinIO 演示数据的恢复步骤，便于在本地复现从后台上架歌曲到用户端搜索、播放和下载的流程。
+
+## 其他核心业务设计
+
+- 在**账号与角色校验**流程中，后端拦截器检查 JWT 和 Redis 中的 Token 状态，并根据角色限制访问路径。退出登录时移除对应的 Redis Token。[登录拦截器](joker-music-server/src/main/java/cn/edu/seig/jokermusic/interceptor/LoginInterceptor.java)
+- **首页推荐**从用户收藏的歌曲或歌单提取曲风，优先返回风格匹配的内容，排除已收藏项和重复项。匹配结果不足时随机补齐，游客和无相关收藏的用户使用随机推荐。[歌曲推荐](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/SongServiceImpl.java) · [歌单推荐](joker-music-server/src/main/java/cn/edu/seig/jokermusic/service/impl/PlaylistServiceImpl.java)
+
+## 本地运行
+
+1. 准备 JDK 17、Node.js 20.9+（20.x）或 22.x、pnpm 9、MySQL 8、Redis 和 MinIO。
+2. 创建空数据库 `vibe_music`，导入初始化脚本。脚本含 `DROP TABLE IF EXISTS`，已有环境先备份并按需执行对应迁移脚本。[初始化 SQL](joker-music-server/sql/joker_music.sql) · [迁移脚本](joker-music-server/sql/)
+3. 在 MinIO 创建 Bucket，并通过本地未跟踪的环境变量配置 `MINIO_BUCKET`。媒体对象不提交到 GitHub，部署时应单独从备份恢复。
+4. 将 [后端环境变量模板](joker-music-server/.env.example) 复制为本地未跟踪的 `joker-music-server/.env`，填写 MySQL、Redis、MinIO、JWT 和 SMTP 配置；前后端 API 地址分别参考 [用户端模板](joker-music-client/.env.example) 和 [管理端模板](joker-music-admin/.env.example)。初始化首个管理员时临时开启 `ADMIN_REGISTRATION_ENABLED`，完成后关闭。真实凭据、运行日志和媒体数据均不应提交到 GitHub。
+
+从项目根目录打开三个 PowerShell 终端，先启动后端，再启动两个前端。
+
+```powershell
+# 后端
+Set-Location joker-music-server
+.\mvnw.cmd spring-boot:run
+```
+
+```powershell
+# 用户端
+Set-Location joker-music-client
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+```powershell
+# 管理端
+Set-Location joker-music-admin
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+两个前端默认连接本机 `8080` 端口。后端地址变化时，更新用户端开发环境变量和管理端 HTTP 配置。[用户端配置](joker-music-client/.env.development) · [管理端配置](joker-music-admin/src/utils/http/index.ts)
+
+### 构建与演示
+
+- 在两个前端目录分别运行 `pnpm build`，产物位于各自的 `dist/`。
+- 在后端目录运行 `.\mvnw.cmd -DskipTests package` 打包。启动测试所需服务后，可运行 `.\mvnw.cmd test`。仓库包含歌词匹配与重试、邮箱验证码、反馈状态和趋势统计等测试。[后端测试](joker-music-server/src/test/java/)
+- 演示时先用管理端新增歌曲、上传封面和 MP3，再到用户端搜索歌曲并加入播放队列。登录后可以演示收藏、评论和下载，也可以提交一条反馈，在管理端回复后回到用户端查看结果。
+
+## 开源来源与素材
+
+Joker Music 的用户端和后端在 MIT 许可的已有音乐项目代码上迭代，管理端沿用 vue-pure-admin 基础布局。各模块保留原始版权声明和许可证。[用户端许可](joker-music-client/LICENSE) · [管理端许可](joker-music-admin/LICENSE) · [后端许可](joker-music-server/LICENSE)
+
+演示音频、图片和歌词的使用与分发以各自的授权条件为准。

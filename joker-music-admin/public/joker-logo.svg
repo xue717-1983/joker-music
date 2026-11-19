@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Joker Music</title>
+  <circle cx="32" cy="32" r="30" fill="#e60026"/>
+  <circle cx="32" cy="32" r="24" fill="#b4001e"/>
+  <path d="M38 14v27.5c0 8-5.3 12.5-12.2 12.5C19.2 54 14 50 14 43.8 14 37.4 19.4 33 26.3 33c2 0 3.8.4 5.4 1.1V19.6L49 16v7.2l-11 2.2V14z" fill="#fff"/>
+  <circle cx="25.8" cy="43.6" r="5.2" fill="#fff"/>
+</svg>
