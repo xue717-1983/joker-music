@@ -90,7 +90,7 @@ Joker Music 是一个前后端分离的 Web 音乐平台。管理员可以维护
 </details>
 
 <details>
-<summary>播放器、歌词与界面适配（6 张）</summary>
+<summary>播放器、歌词与界面适配（5 张）</summary>
 
 | 歌曲信息、评论与下载入口 | 同步歌词与悬停跳转播放 |
 | --- | --- |
@@ -100,9 +100,9 @@ Joker Music 是一个前后端分离的 Web 音乐平台。管理员可以维护
 | --- | --- |
 | ![深色播放器](docs/screenshots/client/21-player-dark.png) | ![播放队列追加、排序与移除](docs/screenshots/client/22-playback-queue.png) |
 
-| 移动端曲库 | 启动加载界面 |
-| --- | --- |
-| ![移动端曲库](docs/screenshots/client/23-mobile-library.png) | ![启动加载界面](docs/screenshots/client/26-startup-screen.png) |
+| 启动加载界面 |
+| --- |
+| ![启动加载界面](docs/screenshots/client/26-startup-screen.png) |
 
 </details>
 
