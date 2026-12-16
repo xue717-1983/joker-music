@@ -46,12 +46,14 @@ class LiteBaselineIT {
 
     private void restoreFixture() throws Exception {
         assertTrue(bucket.matches("joker-check-[a-f0-9]{10}"));
-        assertEquals("http://127.0.0.1:19000", endpoint);
+        boolean gateway = "true".equals(System.getenv("LITE_GATEWAY_TEST"));
+        assertEquals(gateway ? "http://127.0.0.1:29000" : "http://127.0.0.1:19000", endpoint);
         String dump = Files.readString(Path.of("sql/joker_music.sql"));
         var ddl = Pattern.compile("(?ms)^CREATE TABLE `tb_\\w+`[^;]*?^\\) ENGINE[^;]*;").matcher(dump);
         try (var connection = database.getConnection(); var sql = connection.createStatement()) {
             assertEquals("joker_lite", connection.getCatalog());
-            assertTrue(connection.getMetaData().getURL().startsWith("jdbc:mysql://127.0.0.1:13306/joker_lite"));
+            String port = gateway ? "23306" : "13306";
+            assertTrue(connection.getMetaData().getURL().startsWith("jdbc:mysql://127.0.0.1:" + port + "/joker_lite"));
             assertEquals(0, count(sql, "information_schema.tables WHERE table_schema=DATABASE()"));
             sql.execute("SET FOREIGN_KEY_CHECKS=0");
             try {
@@ -64,8 +66,8 @@ class LiteBaselineIT {
             sql.execute("INSERT INTO tb_user(id, username, password, email, create_time, update_time, status) " +
                     "VALUES (1,'liteuser',MD5('DemoOnly42'),'user@example.test',NOW(),NOW(),0)");
             sql.execute("INSERT INTO tb_artist(id,name) VALUES (1,'Fixture Artist')");
-            sql.execute("INSERT INTO tb_song(id,artist_id,name,album,release_time) " +
-                    "VALUES (1,1,'Lite Silence','Fixture','2026-01-01')");
+            sql.execute("INSERT INTO tb_song(id,artist_id,name,album,release_time,lyric) " +
+                    "VALUES (1,1,'Lite Silence','Fixture','2026-01-01','[00:00.00]Lite Silence')");
             for (String table : new String[]{"tb_admin","tb_user","tb_artist","tb_song"}) {
                 assertEquals(1, count(sql, table), table);
             }

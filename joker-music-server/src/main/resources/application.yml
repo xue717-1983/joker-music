@@ -1,4 +1,13 @@
 spring:
+  application:
+    name: joker-music-server
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:18848}
+        group: ${NACOS_GROUP:JOKER_MUSIC}
+        ip: ${NACOS_IP:127.0.0.1}
   config:
     import: optional:file:.env[.properties]
   # 配置数据源
@@ -89,4 +98,12 @@ lyrics:
     base-url: https://lrclib.net/api
     user-agent: "JokerMusic/1.0 (mailto:vibe_music_service@163.com)"
 
-
+# SMTP is optional for local playback and catalog queries.
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health

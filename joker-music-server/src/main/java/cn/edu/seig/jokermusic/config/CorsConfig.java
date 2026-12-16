@@ -17,7 +17,7 @@ public class CorsConfig {
                         .allowedOriginPatterns("*") // 允许所有来源（推荐）
                         .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS") // 加上 OPTIONS
                         .allowedHeaders("*") // 允许所有请求头
-                        .exposedHeaders("Authorization") // 允许前端获取 Authorization 头
+                        .exposedHeaders("Authorization", "X-Trace-Id") // 允许前端获取 Authorization 头
                         .allowCredentials(true); // 允许携带 Cookie 或 Token
             }
         };

@@ -1,0 +1,35 @@
+server:
+  port: ${GATEWAY_PORT:8088}
+spring:
+  application:
+    name: joker-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:18848}
+        group: ${NACOS_GROUP:JOKER_MUSIC}
+        register-enabled: false
+    loadbalancer:
+      cache:
+        enabled: false
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "${GATEWAY_ORIGINS:http://localhost:*,http://127.0.0.1:*}"
+            allowedMethods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+            allowedHeaders: "*"
+            exposedHeaders: [Authorization, X-Trace-Id]
+            allowCredentials: true
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials Access-Control-Expose-Headers
+      routes:
+        - id: music
+          uri: lb://joker-music-server
+          predicates:
+            - Path=/admin/**,/artist/**,/banner/**,/comment/**,/favorite/**,/genre/**,/playlist/**,/playlist-binding/**,/song/**,/style/**,/user/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

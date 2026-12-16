@@ -1,4 +1,5 @@
 #requires -Version 7.0
+param([switch]$Gateway)
 $ErrorActionPreference = 'Stop'
 $project = 'joker-check-' + [guid]::NewGuid().ToString('N').Substring(0,10)
 $composeArgs = @('compose','-p',$project,'-f',"$PSScriptRoot/compose.yaml")
@@ -17,6 +18,18 @@ $settings = @{
     JWT_SECRET = [guid]::NewGuid().ToString('N')
     SPRING_CONFIG_IMPORT = 'optional:classpath:lite-only.properties'
 }
+$settings.NACOS_ENABLED = 'false'
+$settings.LITE_GATEWAY_TEST = $Gateway.IsPresent.ToString().ToLowerInvariant()
+if ($Gateway) {
+    $composeArgs += @('-f', "$PSScriptRoot/../gateway/compose.yaml")
+    $settings.LITE_MYSQL_PORT = '23306'
+    $settings.LITE_REDIS_PORT = '26379'
+    $settings.LITE_MINIO_PORT = '29000'
+    $settings.LITE_CONSOLE_PORT = '29001'
+    $settings.MYSQL_URL = $settings.MYSQL_URL.Replace(':13306', ':23306')
+    $settings.REDIS_PORT = $settings.LITE_REDIS_PORT
+    $settings.MINIO_ENDPOINT = 'http://127.0.0.1:29000'
+}
 $old = @{}
 $cleanupFailed = $false
 Push-Location "$PSScriptRoot/../.."
@@ -26,11 +39,14 @@ try {
         [Environment]::SetEnvironmentVariable($key, $settings[$key])
     }
     docker @composeArgs up -d --wait --wait-timeout 120
-    if ($LASTEXITCODE) { throw 'Lite startup failed. Check Docker and the four host ports.' }
+    if ($LASTEXITCODE) { throw 'Lite startup failed. Check Docker and the configured host ports.' }
     $wrapper = if ($IsWindows) { 'joker-music-server/mvnw.cmd' } else { 'sh' }
-    $arguments = if ($IsWindows) { @() } else { @('joker-music-server/mvnw') }
+    $arguments = @()
+    if (!$IsWindows) { $arguments += 'joker-music-server/mvnw' }
+    if ($Gateway) { $arguments += '-Dmusic.jar.name=music-gateway-check' }
     & $wrapper @arguments -B '-Dtest=*Test,*Tests,LiteBaselineIT' verify
     if ($LASTEXITCODE) { throw 'Lite verification failed.' }
+    if ($Gateway) { & "$PSScriptRoot/../gateway/check.ps1" }
 } finally {
     docker @composeArgs down --volumes
     $cleanupFailed = $LASTEXITCODE -ne 0
