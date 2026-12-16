@@ -1,0 +1,36 @@
+name: M01 baseline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Verify music service with isolated dependencies
+        shell: pwsh
+        run: ./deploy/lite/verify.ps1
+  frontend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [joker-music-client, joker-music-admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.2
+      - run: cp .env.example .env
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
